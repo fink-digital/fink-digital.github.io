@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riva del Garda — mediterranean and alpine in the same afternoon — Thomas Fink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --paper: #f5f0e8;
+      --paper-warm: #ede7d6;
+      --accent: #c8401a;
+      --muted: #7a7268;
+      --border: #d4cec2;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .masthead {
+      border-bottom: 2px solid var(--ink);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .masthead-home {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 0.9rem 0;
+    }
+    .masthead-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .article-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .article-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .article-kicker::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+    .article-meta-author { font-size: 0.85rem; font-weight: 500; }
+    .article-meta-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .article-meta-read {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .article-body p {
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      line-height: 1.85;
+      margin-bottom: 1.75rem;
+    }
+
+    .article-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 3.5rem 0 1.25rem;
+    }
+    .article-body h2 em { font-style: italic; color: var(--accent); }
+    .article-body strong { font-weight: 500; }
+
+    .pull-quote {
+      border-left: 3px solid var(--accent);
+      padding: 1rem 0 1rem 1.75rem;
+      margin: 2.5rem 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .callout {
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+    }
+    .callout-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .callout p {
+      font-size: 0.95rem !important;
+      margin-bottom: 0 !important;
+      line-height: 1.7 !important;
+    }
+
+    .photo {
+      margin: 2.5rem 0;
+    }
+    .photo img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border);
+    }
+    .photo-caption {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 2.5rem 0;
+    }
+    .photo-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border);
+      aspect-ratio: 3/4;
+    }
+
+    .ornament {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--border);
+      letter-spacing: 0.5em;
+      margin: 3rem 0;
+    }
+
+    .article-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      color: var(--muted);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-top: 3rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+    }
+    .footer-name { font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: -0.02em; }
+    .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <a class="masthead-home" href="index.html">Thomas Fink</a>
+    <span class="masthead-label">Writing</span>
+  </header>
+
+  <article class="article-wrap">
+
+    <div class="article-kicker">Personal · Travel · Mountainbike</div>
+
+    <h1>Riva del Garda — <em>mediterranean</em> and alpine in the same afternoon</h1>
+
+    <div class="article-meta">
+      <span class="article-meta-author">Thomas Fink</span>
+      <span class="article-meta-date">August 2026</span>
+      <span class="article-meta-read">5 min read</span>
+    </div>
+
+    <div class="article-body">
+
+      <p>
+        Every so often you go somewhere and the whole trip lives on a contradiction. Riva del Garda is one of those places. Palms and lemon trees along the promenade in the morning; a limestone ridge at 2,000 metres in the afternoon. Mediterranean and alpine, in the same day, without ever really leaving the valley.
+      </p>
+
+      <div class="photo">
+        <img src="riva-08-riva-waterfront.jpg" alt="Riva del Garda waterfront with clock tower and pastel façades">
+        <div class="photo-caption">Riva del Garda — waterfront in the late morning</div>
+      </div>
+
+      <p>
+        We went in August. In hindsight, we knew what we were signing up for — it's high season, everyone knows it's beautiful, and the town lets you feel that. More on the crowds later. The contrast is what stays with me.
+      </p>
+
+      <h2>The <em>contrast</em> that gets you</h2>
+
+      <p>
+        You walk out of the old town in the morning and it looks like every mental image of northern Italy: pastel façades, a clock tower, an espresso at a table too small for the number of things you've ordered. Then you look up. The cliffs on either side of the lake are not decorative — they're proper mountains, walking straight out of the water. It takes a while to accept that both things are happening in the same place.
+      </p>
+
+      <div class="pull-quote">
+        "You can go from an espresso by the lake to a limestone ridge above the clouds in an hour. The map doesn't quite prepare you for it."
+      </div>
+
+      <p>
+        The wider area doubles down on this. A short drive west and you're at <strong>Lago di Tenno</strong> — a small alpine lake with turquoise water the colour of a filter that isn't real. A bit further and you're at <strong>Lago di Ledro</strong>, calmer, quieter, more forested. Different lakes, twenty minutes apart, all of them within reach of the same hotel.
+      </p>
+
+      <div class="photo">
+        <img src="riva-07-tenno-stone.jpg" alt="Small child in blue wellies throwing a stone into Lago di Tenno">
+        <div class="photo-caption">Lago di Tenno — throwing stones is a serious business</div>
+      </div>
+
+      <h2>The <em>601</em> — history, gravel, and a view worth the climb</h2>
+
+      <p>
+        The other reason to come here, if you ride, is the mountainbike terrain. I'd wanted to ride the <strong>601</strong> on the Monte Altissimo for years. It's one of those trails with a bit of a legend around it — long, exposed, part of the standard Garda mountainbike vocabulary. So when the chance came up, I took it.
+      </p>
+
+      <div class="photo">
+        <img src="riva-01-altissimo-ridge.jpg" alt="Ridge trail on Monte Altissimo above Lake Garda">
+        <div class="photo-caption">Monte Altissimo — ridge trail near the summit</div>
+      </div>
+
+      <p>
+        Honest verdict: the 601 doesn't quite match my taste. It's mostly loose, rocky, quite straight — not much flow, not much rhythm. It's a trail you survive more than you dance down. If you like precise line-picking through gravel and rocks, you'll love it. If you're more of a flow-and-berms rider, you'll respect it and then quietly wish for something else.
+      </p>
+
+      <div class="photo-grid">
+        <img src="riva-03-601-descent.jpg" alt="Rocky 601 descent with view of Torbole and Riva">
+        <img src="riva-04-601-rocks.jpg" alt="Steep rocky section of the 601 with bike front wheel">
+      </div>
+      <div class="photo-caption" style="margin-top: -1.5rem;">601 — loose, rocky, straight. Not much flow, but the views make up for it.</div>
+
+      <p>
+        What is unquestionably a Wahnsinn — and I'll use the German word because no English one really covers it — is the view. From up there you get the whole northern basin of the lake laid out in front of you, Torbole and Riva tucked into the shoreline, cliffs peeling away on both sides. Even on a day where the trail didn't quite click, the views did.
+      </p>
+
+      <div class="photo">
+        <img src="riva-05-above-clouds.jpg" alt="Alpine trail above the clouds on Monte Altissimo">
+        <div class="photo-caption">Above the clouds — Monte Altissimo, near the summit</div>
+      </div>
+
+      <p>
+        Below the 601, the <strong>Coast Trail</strong> was actually the better ride for me. A bit of flow, better rhythm, and honestly no worse for views — different angle, same lake, still ridiculous. If I go back, I'd stack the day the other way round: minimal time on the 601 for the sake of doing it, more laps on the Coast Trail for actually riding.
+      </p>
+
+      <div class="photo">
+        <img src="riva-02-lake-view.jpg" alt="View from the Coast Trail down onto Lake Garda">
+        <div class="photo-caption">Coast Trail — the view down onto the lake</div>
+      </div>
+
+      <h2>The <em>food</em>, the town, the reason we keep coming back</h2>
+
+      <p>
+        There's a version of this post I could write that's just about the riding. But that's not really why we go to Italy, and it wouldn't be honest to pretend otherwise. We love Italy — the food, the pace, the way an evening in a small piazza feels like it's been organised by someone who understood what evenings are for. Riva and, especially, <strong>Arco</strong> just up the valley deliver on that completely.
+      </p>
+
+      <div class="photo">
+        <img src="riva-06-arco-evening.jpg" alt="Arco old town in the evening with castle on the cliff">
+        <div class="photo-caption">Arco — the old town in the evening, castle above</div>
+      </div>
+
+      <p>
+        Arco is where we ended up spending most evenings. The castle sits on this improbable rock above the town, lit up as the sky turns, and the piazza fills with people slowly. It's the kind of place where dinner takes three hours and nobody notices.
+      </p>
+
+      <h2>The <em>honest</em> part about August</h2>
+
+      <p>
+        I'd be misrepresenting the trip if I skipped this. August in Riva is peak season, and it feels like it. The lakeside promenade is busy, the beaches are busy, the <strong>Ponale road</strong> — the beautiful old cliff road above the lake — has a steady stream of walkers, runners and cyclists on it from morning to evening. It's still worth doing. It's just not a quiet experience.
+      </p>
+
+      <div class="callout">
+        <div class="callout-label">If we went back</div>
+        <p>Late May or September, without hesitation. Same landscape, warmer than most people expect, and enough breathing room to enjoy it. August delivered the contrast we came for — but the crowd is real, and you spend some energy managing it that you don't spend in the shoulder months.</p>
+      </div>
+
+      <p>
+        None of this changes the core of it. The contrast — a mediterranean town at the foot of proper mountains, palm trees and limestone ridges in the same photograph, gelato in the evening after a day above 2,000 metres — is genuinely rare. It's the kind of place you leave already thinking about when you'll come back.
+      </p>
+
+      <div class="ornament">· · ·</div>
+
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        <em>If you're planning your own trip — riding, hiking, or just eating your way through Arco — I'm happy to share what worked and what I'd do differently. Just get in touch.</em>
+      </p>
+
+    </div>
+
+    <div class="article-tags">
+      <span class="tag">Personal</span>
+      <span class="tag">Travel</span>
+      <span class="tag">Italy</span>
+      <span class="tag">Riva del Garda</span>
+      <span class="tag">Mountainbike</span>
+      <span class="tag">Monte Altissimo</span>
+      <span class="tag">Arco</span>
+    </div>
+
+    <a class="back-link" href="index.html">← Back to all writing</a>
+
+  </article>
+
+  <footer>
+    <div class="footer-name">Thomas Fink</div>
+    <div class="footer-copy">© 2026 · Graz, Austria · Design & Product Strategy</div>
+  </footer>
+
+</body>
+</html>
