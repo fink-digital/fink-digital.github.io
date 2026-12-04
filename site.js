@@ -8,12 +8,14 @@
     var intro = article.querySelector(".case-intro");
     if (!detail || !intro) return;
 
+    var placeholder = document.createComment("");
+    detail.parentNode.insertBefore(placeholder, detail);
+
     var more = document.createElement("div");
     more.className = "case-more";
     more.id = "case-more-" + String(index + 1).padStart(3, "0");
     var inner = document.createElement("div");
     inner.className = "case-more-inner";
-    detail.parentNode.insertBefore(more, detail);
     more.appendChild(inner);
     inner.appendChild(detail);
 
@@ -21,7 +23,19 @@
     button.type = "button";
     button.className = "case-toggle";
     button.setAttribute("aria-controls", more.id);
-    intro.appendChild(button);
+    var anchor = article.querySelector(".shot-caption")
+      || article.querySelector(".figures")
+      || article.querySelector(".awards")
+      || intro;
+
+    function place(narrow) {
+      if (narrow) {
+        anchor.parentNode.insertBefore(button, anchor.nextSibling);
+        button.parentNode.insertBefore(more, button.nextSibling);
+      } else {
+        placeholder.parentNode.insertBefore(more, placeholder);
+      }
+    }
 
     var touched = false;
 
@@ -41,6 +55,7 @@
     });
 
     function apply() {
+      place(query.matches);
       if (query.matches) {
         setOpen(touched && button.getAttribute("aria-expanded") === "true");
       } else {
