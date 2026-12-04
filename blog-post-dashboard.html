@@ -4,251 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>I built a real-time project dashboard with AI — Thomas Fink</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1a1714;
-      --paper: #f5f0e8;
-      --paper-warm: #ede7d6;
-      --accent: #c8401a;
-      --muted: #7a7268;
-      --border: #d4cec2;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      line-height: 1.7;
-    }
-
-    .masthead {
-      border-bottom: 2px solid var(--ink);
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .masthead-home {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-      color: var(--ink);
-      padding: 0.9rem 0;
-    }
-    .masthead-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .article-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 2rem);
-    }
-
-    .article-kicker {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .article-kicker::before {
-      content: '';
-      display: block;
-      width: 2rem;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 6vw, 3.6rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-    }
-    h1 em { font-style: italic; color: var(--accent); }
-
-    .article-meta {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.25rem 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 3rem;
-    }
-    .article-meta-author { font-size: 0.85rem; font-weight: 500; }
-    .article-meta-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-    .article-meta-read {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-left: auto;
-    }
-
-    .article-body p {
-      font-size: clamp(1rem, 1.5vw, 1.1rem);
-      line-height: 1.85;
-      margin-bottom: 1.75rem;
-    }
-
-    .article-body h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin: 3rem 0 1.25rem;
-    }
-    .article-body h2 em { font-style: italic; color: var(--accent); }
-    .article-body strong { font-weight: 500; }
-
-    .pull-quote {
-      border-left: 3px solid var(--accent);
-      padding: 1rem 0 1rem 1.75rem;
-      margin: 2.5rem 0;
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
-      font-style: italic;
-      line-height: 1.5;
-    }
-
-    .callout {
-      background: var(--paper-warm);
-      border: 1px solid var(--border);
-      padding: 1.5rem 2rem;
-      margin: 2.5rem 0;
-    }
-    .callout-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-    .callout p {
-      font-size: 0.95rem !important;
-      margin-bottom: 0 !important;
-      line-height: 1.7 !important;
-    }
-
-    /* FEATURE LIST */
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      margin: 2.5rem 0;
-      border: 1px solid var(--border);
-    }
-    .feature-item {
-      background: var(--paper);
-      padding: 1.25rem 1.5rem;
-    }
-    .feature-item-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-    }
-    .feature-item-text {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--ink);
-    }
-
-    .article-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-    .tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.75rem;
-      color: var(--muted);
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      margin-top: 3rem;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: var(--accent); }
-
-    .ornament {
-      text-align: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--border);
-      letter-spacing: 0.5em;
-      margin: 3rem 0;
-    }
-
-    footer {
-      border-top: 2px solid var(--ink);
-      padding: 2rem clamp(1.5rem, 5vw, 4rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 4rem;
-    }
-    .footer-name { font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: -0.02em; }
-    .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; }
-
-    @media (max-width: 600px) {
-      .feature-list { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="site.css" />
 </head>
-<body>
+<body class="page-article">
+  <a class="skip" href="#article">Skip to content</a>
 
-  <header class="masthead">
-    <a class="masthead-home" href="index.html">Thomas Fink</a>
-    <span class="masthead-label">Writing</span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TF</span>
+        <span>
+          <span class="brand-name">Thomas Fink</span>
+          <span class="brand-meta">Graz · 47.07°N 15.44°E</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#projects">Work</a>
+        <a href="index.html#writing">Writing</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <article class="article-wrap">
+  <main id="content">
+  <article id="article" class="article-wrap">
 
     <div class="article-kicker">AI Tools · Project Management · Automation</div>
 
@@ -327,17 +108,17 @@
 
       <div style="margin: 2.5rem 0;">
         <img src="Dashboard_Forecast_1.png" alt="Dashboard Forecast — Monatliche Soll/Ist Übersicht" style="width:100%; display:block; border:1px solid var(--border);">
-        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Forecast tab — monthly planned vs. actual at a glance</div>
+        <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Forecast tab — monthly planned vs. actual at a glance</div>
       </div>
 
       <div style="margin: 2.5rem 0;">
         <img src="Dashboard_Forecast_2.png" alt="Dashboard Forecast — Aufschlüsselung nach Personen" style="width:100%; display:block; border:1px solid var(--border);">
-        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Monthly breakdown by role — hours & costs (names and rates anonymised)</div>
+        <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Monthly breakdown by role — hours & costs (names and rates anonymised)</div>
       </div>
 
       <div style="margin: 2.5rem 0;">
         <img src="Dashboard_Ticketbuchungen.png" alt="Dashboard Ticketbuchungen" style="width:100%; display:block; border:1px solid var(--border);">
-        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Ticket bookings — hours logged vs. Jira estimate per story</div>
+        <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Ticket bookings — hours logged vs. Jira estimate per story</div>
       </div>
 
       <h2>The real obstacles — and how we got past them</h2>
@@ -356,7 +137,7 @@
 
       <div style="margin: 2.5rem 0;">
         <img src="Dashboard_Sprinthealth.png" alt="Dashboard Sprint Health" style="width:100%; display:block; border:1px solid var(--border);">
-        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Sprint health — velocity, burndown & stories in progress, live</div>
+        <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Sprint health — velocity, burndown & stories in progress, live</div>
       </div>
 
       <div class="pull-quote">
@@ -369,7 +150,7 @@
 
       <div style="margin: 2.5rem 0;">
         <img src="Dashboard_Roadmap.png" alt="Dashboard Roadmap" style="width:100%; display:block; border:1px solid var(--border);">
-        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Roadmap — sprint timeline with epic progress, auto-calculated from today's date</div>
+        <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.5rem;">Roadmap — sprint timeline with epic progress, auto-calculated from today's date</div>
       </div>
 
       <h2>Why this beats the Excel approach</h2>
@@ -425,10 +206,11 @@
     <a class="back-link" href="index.html">← Back to all writing</a>
 
   </article>
+</main>
 
   <footer>
     <div class="footer-name">Thomas Fink</div>
-    <div class="footer-copy">© 2026 · Graz, Austria · Design & Product Strategy</div>
+    <div class="footer-copy">© 2026 · Graz, Austria · Business, technology, design</div>
   </footer>
 
 </body>
