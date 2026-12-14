@@ -1188,3 +1188,83 @@ footer {
   html { scroll-behavior: auto; }
   .is-collapsible .case-more { transition: none; }
 }
+
+/* Capabilities, prototypes, credentials, placeholders */
+
+.hero h1.hero-wide,
+.hero h1 {
+  max-width: 21em;
+  font-size: clamp(1.8rem, 3.9vw, 3rem);
+}
+
+.capability + .capability { margin-top: clamp(3rem, 7vw, 5rem); }
+
+.cap-head { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+
+.cap-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.cap-lead {
+  max-width: 40rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.cap-lead a { text-decoration: underline; text-underline-offset: 0.16em; }
+.cap-lead a:hover { color: var(--accent); }
+
+.protos { border-top: 1px solid var(--line); }
+
+.proto {
+  max-width: 44rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.proto h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.proto a,
+.proto-more a,
+.gov-note a { text-decoration: underline; text-underline-offset: 0.16em; }
+
+.proto a:hover,
+.proto-more a:hover { color: var(--accent); }
+
+.proto-stack {
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proto-more { max-width: 44rem; margin-top: 1.25rem; color: var(--muted); }
+
+.gov-note {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+}
+
+/* Visible placeholder for facts still to be confirmed */
+.ph {
+  display: inline-block;
+  padding: 0 0.35em;
+  border: 1px dashed var(--accent);
+  font-family: var(--mono);
+  font-size: 0.82em;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  white-space: normal;
+}
+
